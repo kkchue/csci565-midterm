@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load bootstrap4 %}
+    <meta charset="utf-8">
+    <title>Login</title>
+    {% include "bootstrap.html" %}
+</head>
+<body>
+    {% include "navigation.html" %}
+    <div class="container mt-4">
+        <h2>Login</h2>
+        {% if login_failed %}<div class="alert alert-danger">Invalid username or password.</div>{% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            {% bootstrap_form login_form %}
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <p class="mt-3">Need an account? <a href="/join/">Join here</a>.</p>
+    </div>
+</body>
+</html>

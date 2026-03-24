@@ -1,0 +1,37 @@
+{
+  "name": "Python 3.12 & Django 4.2 (Docker + Native)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:1": {}
+  },
+
+  "postCreateCommand": "pip install -r requirements.txt",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  },
+
+  "forwardPorts": [80, 8000],
+  "portsAttributes": {
+    "80": {
+      "label": "HTTP (Docker container on :80)",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    },
+    "8000": {
+      "label": "Django dev server (native on :8000)",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    }
+  }
+}
+
+

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <title>About</title>
+    {% include "bootstrap.html" %}
+</head>
+<body>
+    {% include "navigation.html" %}
+    <div class="container mt-4">
+        <h2>About Me</h2>
+        <p>My name is KenShin Chue and I am a senior at Chico State now! I am 20 years old and I was born and raised in Oroville (just about 30 minutes away from Chico). My interests are mainly playing games, coding, and learning more about technology. My current goal is graduating since I am right there with walking and finishing my degree.</p>
+
+        <p>About This Project
+
+            This project is a single-player chess web application built using Django as part of CSCI 565. It converts a client-side chess implementation into a server-side rendered (SSR) multi-page application.
+
+            Users can create accounts, log in, and play chess with all moves handled through HTTP POST requests. Each user has their own game, and the board state is stored in the database so progress is preserved across navigation and sessions.
+
+            The application also includes public pages such as History, Rules, and About, and uses Bootstrap for the user interface.
+        </p>
+
+        <img src="{% static 'KenshinChue.jpg' %}" alt="About Me" class="img-fluid" style="max-width:300px;">
+    </div>
+</body>
+</html>

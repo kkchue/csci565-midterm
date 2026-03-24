@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load bootstrap4 %}
+    <meta charset="utf-8">
+    <title>Join</title>
+    {% include "bootstrap.html" %}
+</head>
+<body>
+    {% include "navigation.html" %}
+    <div class="container mt-4">
+        <h2>Join</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {% bootstrap_form join_form %}
+            <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+    </div>
+</body>
+</html>
